@@ -96,14 +96,14 @@
   .nnum { position:absolute; transform:translateX(-50%); font-family:'Anton'; font-size:34px; }
 
   /* tracker */
-  #sheet { left:900px; top:210px; width:900px; height:540px; background:#f1f1f4; border-radius:10px; overflow:hidden; box-shadow:0 40px 90px rgba(0,0,0,.6); }
+  #sheet { left:900px; top:400px; width:900px; height:380px; background:#f1f1f4; border-radius:10px; overflow:hidden; box-shadow:0 40px 90px rgba(0,0,0,.6); }
   #sheet .th { display:grid; grid-template-columns:repeat(6,1fr); background:var(--blue); height:60px; }
   #sheet .tr { display:grid; grid-template-columns:repeat(6,1fr); height:52px; border-bottom:1.5px solid #d9dbe4; align-items:center; padding:0 14px; gap:18px; }
   #sheet .tr i { height:12px; background:#cfd2de; border-radius:3px; }
   #sheet .tr.tot { background:var(--orange); }
   #sheet .tr.tot i { background:rgba(0,0,0,.35); }
   #sheet .ttl { height:46px; background:#e4e6ee; color:#222; font-weight:700; font-size:18px; letter-spacing:.1em; padding:13px 18px; }
-  .kpi { position:absolute; top:800px; width:196px; height:132px; border:2px solid #26305a; background:#0b0e18; padding:20px 22px; }
+  .kpi { position:absolute; top:830px; width:196px; height:132px; border:2px solid #26305a; background:#0b0e18; padding:20px 22px; }
   .kpi b { display:block; font-family:'Anton'; font-weight:400; font-size:74px; line-height:1; }
   .kpi span { font-size:13px; letter-spacing:.16em; color:var(--muted); text-transform:uppercase; }
 
@@ -266,17 +266,17 @@
     <!-- S8 tracker -->
     <section class="scene" id="s8">
       <div class="abs kicker" id="s8k" style="left:120px;top:150px">One tracker, every investor</div>
-      <div class="abs display" id="s8t" style="left:120px;top:195px;font-size:96px;max-width:1500px">Always know where it stands.</div>
-      <div class="abs kicker mute" id="s8g" style="left:120px;top:540px;color:var(--muted)">Goal</div>
-      <div class="abs display" id="s8n" style="left:120px;top:580px;font-size:230px">0</div>
-      <div class="abs display orange" id="s8l" style="left:120px;top:800px;font-size:60px">Replies a month</div>
+      <div class="abs display" id="s8t" style="left:120px;top:195px;font-size:96px;max-width:1700px">Always know where it stands.</div>
+      <div class="abs kicker mute" id="s8g" style="left:120px;top:410px;color:var(--muted)">Goal</div>
+      <div class="abs display" id="s8n" style="left:120px;top:450px;font-size:230px">0</div>
+      <div class="abs display orange" id="s8l" style="left:120px;top:690px;font-size:60px">Replies a month</div>
       <div class="abs" id="sheet">
         <div class="ttl">WISCONSIN | INVESTOR TRACKER</div>
         <div class="th"></div>
         <div id="rows"></div>
       </div>
-      <div class="chip" id="chx" style="left:900px;top:130px;background:#f4f1ea;color:#05060a;border-color:#f4f1ea">Excel tracker</div>
-      <div class="chip fill" id="chb" style="left:1090px;top:130px">Build script</div>
+      <div class="chip" id="chx" style="left:900px;top:340px;background:#f4f1ea;color:#05060a;border-color:#f4f1ea">Excel tracker</div>
+      <div class="chip fill" id="chb" style="left:1090px;top:340px">Build script</div>
       <div id="kpis"></div>
     </section>
 
@@ -366,7 +366,7 @@ $$('[data-logo]').forEach(el => el.innerHTML = logo(+el.dataset.logo));
   $('#s7nodes').innerHTML = xs.map((x, i) => `<div class="node" id="n7n${i}" style="left:${x}px;top:680px"></div><div class="nlabel" id="n7l${i}" style="left:${x}px;top:730px">${t[i][0]}<small>${t[i][1]}</small></div>`).join('');
   $('#s3states').innerHTML = `<div class="kicker mute" style="font-size:14px;color:var(--muted);margin-bottom:14px">Order of states</div>` + ['Wisconsin', 'Illinois', 'Florida', 'North Carolina', 'Alabama'].map((s, i) => `<span class="chip st ${i ? '' : 'hot'}" style="position:static;display:inline-block;margin-right:10px;font-size:13px;padding:8px 14px">${s}</span>`).join('');
   $('#sheet .th').innerHTML = Array.from({ length: 6 }, () => '<i style="margin:24px 18px;height:12px;background:rgba(255,255,255,.55);border-radius:3px"></i>').join('');
-  $('#rows').innerHTML = Array.from({ length: 6 }, () => '<div class="tr">' + '<i></i>'.repeat(6) + '</div>').join('') + '<div class="tr tot">' + '<i></i>'.repeat(6) + '</div>';
+  $('#rows').innerHTML = Array.from({ length: 4 }, () => '<div class="tr">' + '<i></i>'.repeat(6) + '</div>').join('') + '<div class="tr tot">' + '<i></i>'.repeat(6) + '</div>';
   const k = [[10, 'Investors'], [3, 'Drafted'], [1, 'Approved'], [1, 'Sent'], [1, 'Follow-up'], [0, 'Replied'], [1, 'Archived']];
   $('#kpis').innerHTML = k.map((v, i) => `<div class="kpi" style="left:${120 + i * 242}px"><b ${i === 0 ? '' : ''}>${v[0]}</b><span>${v[1]}</span></div>`).join('');
 })();

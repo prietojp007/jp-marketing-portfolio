@@ -30,7 +30,7 @@ const n = Math.floor((to - from) * fps);
 console.log(`duration ${dur.toFixed(2)}s → rendering ${Math.ceil(n / step)} frames @ ${fps}fps (${vw}x${vh})`);
 let k = 0;
 for (let i = 0; i < n; i += step) {
-  await page.evaluate(t => window.__master.time(t, false), from + i / fps);
+  await page.evaluate(t => { window.__master.time(t, false); }, from + i / fps);   // braces: do not return the timeline (unserialisable)
   await page.screenshot({ path: path.join(tmp, `f${String(k++).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 93 });
 }
 await browser.close();
