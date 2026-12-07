@@ -5,12 +5,17 @@
 //
 //   node render.mjs [out.mp4] [--fps 30] [--vw 1920] [--vh 1080] [--from 0] [--to END] [--step 1]
 //   (needs `playwright` resolvable + ffmpeg on PATH; --step N renders every Nth frame for quick checks)
-import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+// Resolve playwright from the cwd, this folder, or NODE_PATH (ESM import ignores NODE_PATH).
+const req = createRequire(import.meta.url);
+const paths = [process.cwd(), path.dirname(fileURLToPath(import.meta.url)), ...(process.env.NODE_PATH || '').split(path.delimiter).filter(Boolean)];
+const { chromium } = req(req.resolve('playwright', { paths }));
 
 const a = process.argv.slice(2);
 const out = a.find(x => !x.startsWith('--') && /\.(mp4|gif)$/.test(x)) ?? 'air-rhoades-reel.mp4';
