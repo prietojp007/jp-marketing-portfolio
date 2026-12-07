@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Air Rhoades · Investor Outreach Pipeline · GSAP Reel</title>
+<style>
+  @font-face { font-family:'Anton'; src:url('fonts/anton-latin-400-normal.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'Fraunces'; font-style:italic; font-weight:500; src:url('fonts/fraunces-latin-500-italic.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'JetBrains Mono'; font-weight:500; src:url('fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-display:block; }
+  @font-face { font-family:'JetBrains Mono'; font-weight:700; src:url('fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); font-display:block; }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --bg:#05060a; --bg2:#0b0e18; --ink:#f4f1ea; --muted:#8d93a6; --line:#222a42;
+    --blue:#0a2fe0; --blue2:#3d5bff; --orange:#ff6a3d;
+  }
+  html,body { width:100%; height:100%; overflow:hidden; background:#000; }
+
+  /* Fixed 1920x1080 design canvas, scaled to fit any viewport (pixel-exact layout). */
+  #stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; overflow:hidden;
+           transform-origin:center; background:radial-gradient(120% 110% at 50% -10%, #10162a 0%, var(--bg2) 40%, var(--bg) 100%);
+           font-family:'JetBrains Mono',monospace; color:var(--ink); }
+  #scenes { position:absolute; inset:0; will-change:transform,filter; }
+
+  .blob { position:absolute; border-radius:50%; pointer-events:none; }
+  #blobA { width:1300px; height:1300px; background:radial-gradient(closest-side, rgba(10,47,224,.55), rgba(10,47,224,0)); opacity:.7; top:-520px; left:-480px; }
+  #blobB { width:1100px; height:1100px; background:radial-gradient(closest-side, rgba(255,106,61,.35), rgba(255,106,61,0)); opacity:.6; bottom:-420px; right:-340px; }
+
+  .scene { position:absolute; inset:0; visibility:hidden; opacity:0; }
+  .scene.bg-blue { background:var(--blue); }
+  .scene.bg-warm { background:radial-gradient(90% 70% at 70% 100%, rgba(255,106,61,.28), transparent 60%), #07080d; }
+
+  /* type */
+  .display { font-family:'Anton',Impact,sans-serif; text-transform:uppercase; line-height:.9; letter-spacing:.01em; white-space:nowrap; }
+  .serif { font-family:'Fraunces',Georgia,serif; font-style:italic; font-weight:500; }
+  .kicker { font-size:20px; font-weight:700; letter-spacing:.32em; text-transform:uppercase; color:var(--orange); }
+  .mute { color:var(--muted); }
+  .char { display:inline-block; will-change:transform,opacity; }
+  .mask { overflow:hidden; display:block; padding:.04em 0; }
+  .ghost { position:absolute; font-family:'Anton',sans-serif; color:transparent; -webkit-text-stroke:3px #1a2a8a; line-height:.8; }
+  .orange { color:var(--orange); } .blue { color:var(--blue2); }
+
+  .abs { position:absolute; }
+  .title { left:120px; font-size:150px; }
+  .sub { font-family:'Inter',system-ui,sans-serif; font-size:30px; line-height:1.35; color:#b9bfd1; max-width:620px; }
+
+  .chip { position:absolute; padding:10px 18px; border:1.5px solid #cfd3e2; color:var(--ink); font-size:15px; font-weight:700;
+          letter-spacing:.12em; text-transform:uppercase; background:#05060a; }
+  .chip.fill { background:var(--blue); border-color:var(--blue); }
+  .chip.hot  { background:var(--orange); border-color:var(--orange); color:#05060a; }
+  .pill { display:inline-block; padding:10px 22px; border-radius:999px; font-size:16px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+
+  /* radar */
+  #radar { left:1040px; top:200px; width:680px; height:680px; border-radius:50%; border:2px solid #26305a; }
+  #radar .ring { position:absolute; border-radius:50%; border:1.5px solid #1b2347; inset:var(--i); }
+  #radar .cross { position:absolute; background:#1b2347; }
+  #sweep { position:absolute; inset:0; border-radius:50%;
+           background:conic-gradient(from 0deg, transparent 0deg 255deg, rgba(10,47,224,.15) 300deg, rgba(61,91,255,.95) 360deg); }
+  .blip { position:absolute; width:16px; height:16px; border-radius:50%; background:var(--ink); box-shadow:0 0 18px 4px rgba(255,255,255,.35); }
+  .blip.o { background:var(--orange); box-shadow:0 0 18px 4px rgba(255,106,61,.5); }
+
+  /* document */
+  #doc { left:150px; top:210px; width:520px; height:660px; background:#f3f3f6; border-radius:10px; box-shadow:0 40px 80px rgba(0,0,0,.6); transform:rotate(-4deg); overflow:hidden; }
+  #doc .hd { height:84px; background:var(--blue); color:#fff; font-weight:700; font-size:16px; letter-spacing:.14em; padding:34px 28px; }
+  #doc .ln { height:14px; margin:30px 30px 0; background:#d6d8e2; border-radius:3px; }
+  #stamp { left:240px; top:620px; font-family:'Anton',sans-serif; font-size:110px; color:var(--orange); border:8px solid var(--orange);
+           padding:0 30px; transform:rotate(-12deg); letter-spacing:.04em; background:rgba(255,255,255,.85); }
+  .check { display:flex; align-items:center; gap:28px; }
+  .tick { width:54px; height:54px; border-radius:50%; background:var(--blue2); display:grid; place-items:center; font-size:30px; font-weight:700; color:#fff; flex:none; }
+  .check h3 { font-family:'Anton',sans-serif; font-weight:400; font-size:48px; text-transform:uppercase; letter-spacing:.02em; }
+  .check p { font-family:'Inter',system-ui,sans-serif; font-size:22px; color:var(--muted); margin-top:4px; }
+
+  /* email window */
+  #mail { left:110px; top:190px; width:900px; height:700px; background:#0e111c; border:1.5px solid #2a3150; border-radius:14px; box-shadow:0 40px 90px rgba(0,0,0,.6); font-family:'Inter',system-ui,sans-serif; }
+  #mail .bar { height:46px; border-bottom:1.5px solid #222947; display:flex; gap:10px; align-items:center; padding:0 20px; font-family:'JetBrains Mono'; font-size:14px; color:var(--muted); letter-spacing:.14em; }
+  #mail .bar i { width:12px; height:12px; border-radius:50%; background:#2b3250; }
+  #mail .row { padding:18px 30px; border-bottom:1.5px solid #1a2038; font-size:22px; color:#c8cde0; }
+  #mail .row b { color:var(--muted); font-weight:500; margin-right:14px; }
+  #mail .body { padding:28px 30px; font-size:25px; line-height:1.5; color:#e6e8f2; height:330px; }
+  #mail .foot { position:absolute; left:30px; right:30px; bottom:28px; display:flex; gap:14px; align-items:center; }
+
+  /* review cards */
+  .card { position:absolute; top:360px; width:640px; height:260px; padding:40px 44px; }
+  .card .k { font-size:15px; letter-spacing:.3em; font-weight:700; text-transform:uppercase; }
+  .card h3 { font-family:'Anton'; font-weight:400; font-size:76px; text-transform:uppercase; margin:10px 0 14px; }
+  .card p { font-family:'Inter',system-ui,sans-serif; font-size:24px; line-height:1.35; }
+
+  /* timeline */
+  .tl-line { position:absolute; left:240px; width:1440px; height:4px; top:var(--y); background:#26304f; }
+  .tl-fill { position:absolute; inset:0; background:var(--orange); transform-origin:left; transform:scaleX(0); }
+  .node { position:absolute; width:46px; height:46px; margin:-21px 0 0 -23px; border-radius:50%; border:4px solid var(--blue2); background:#05060a; }
+  .node.on { background:var(--blue2); }
+  .nlabel { position:absolute; text-align:center; transform:translateX(-50%); font-family:'Anton'; font-size:34px; letter-spacing:.03em; text-transform:uppercase; white-space:nowrap; }
+  .nlabel small { display:block; font-family:'JetBrains Mono'; font-size:15px; letter-spacing:.18em; color:var(--muted); margin-top:6px; }
+  .nnum { position:absolute; transform:translateX(-50%); font-family:'Anton'; font-size:34px; }
+
+  /* tracker */
+  #sheet { left:900px; top:210px; width:900px; height:540px; background:#f1f1f4; border-radius:10px; overflow:hidden; box-shadow:0 40px 90px rgba(0,0,0,.6); }
+  #sheet .th { display:grid; grid-template-columns:repeat(6,1fr); background:var(--blue); height:60px; }
+  #sheet .tr { display:grid; grid-template-columns:repeat(6,1fr); height:52px; border-bottom:1.5px solid #d9dbe4; align-items:center; padding:0 14px; gap:18px; }
+  #sheet .tr i { height:12px; background:#cfd2de; border-radius:3px; }
+  #sheet .tr.tot { background:var(--orange); }
+  #sheet .tr.tot i { background:rgba(0,0,0,.35); }
+  #sheet .ttl { height:46px; background:#e4e6ee; color:#222; font-weight:700; font-size:18px; letter-spacing:.1em; padding:13px 18px; }
+  .kpi { position:absolute; top:800px; width:196px; height:132px; border:2px solid #26305a; background:#0b0e18; padding:20px 22px; }
+  .kpi b { display:block; font-family:'Anton'; font-weight:400; font-size:74px; line-height:1; }
+  .kpi span { font-size:13px; letter-spacing:.16em; color:var(--muted); text-transform:uppercase; }
+
+  /* phone */
+  #phone { left:1250px; top:110px; width:430px; height:860px; border-radius:56px; border:6px solid #2a2f45; background:#07080f; box-shadow:0 50px 120px rgba(0,0,0,.7); padding:70px 30px; overflow:hidden; font-family:'Inter',system-ui,sans-serif; }
+  .bullet { display:flex; gap:22px; align-items:flex-start; margin-top:44px; }
+  .bullet i { width:18px; height:18px; background:var(--orange); margin-top:14px; flex:none; }
+  .bullet h4 { font-family:'Anton'; font-weight:400; font-size:54px; text-transform:uppercase; letter-spacing:.02em; line-height:1; }
+  .bullet p { font-family:'Inter',system-ui,sans-serif; font-size:24px; color:var(--muted); margin-top:6px; }
+
+  /* signature crop-mark frame (from motion-skills showcase) */
+  #frame { position:absolute; width:1180px; height:640px; left:50%; top:50%; margin:-320px 0 0 -590px; pointer-events:none; }
+  .crop { position:absolute; width:76px; height:76px; }
+  .crop::before,.crop::after { content:''; position:absolute; background:var(--ink); }
+  .crop::before { height:3px; width:100%; } .crop::after { width:3px; height:100%; }
+  #cTL{top:0;left:0} #cTL::before,#cTL::after{top:0;left:0}
+  #cTR{top:0;right:0} #cTR::before,#cTR::after{top:0;right:0}
+  #cBL{bottom:0;left:0} #cBL::before,#cBL::after{bottom:0;left:0}
+  #cBR{bottom:0;right:0} #cBR::before,#cBR::after{bottom:0;right:0}
+  #baseline { position:absolute; left:50%; top:50%; width:1000px; height:2px; margin-left:-500px;
+              background:linear-gradient(90deg,transparent,var(--orange) 18%,var(--orange) 82%,transparent); transform-origin:center; }
+
+  .panel { position:absolute; visibility:hidden; will-change:transform; }
+  #fx { position:absolute; inset:0; pointer-events:none; z-index:45; overflow:hidden; }
+  #flash { position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; z-index:50; }
+  .grain { position:absolute; inset:0; pointer-events:none; opacity:.05; z-index:60;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* persistent HUD (outside #scenes, so whip-pans do not move it) */
+  .hud { position:absolute; z-index:70; font-size:15px; letter-spacing:.2em; text-transform:uppercase; color:#9aa1b8; font-weight:700; }
+  #hudL { left:60px; top:44px; display:flex; align-items:center; gap:16px; }
+  #hudR { right:60px; top:48px; }
+  #hudStep { left:60px; bottom:46px; }
+  #hudTime { right:60px; bottom:46px; }
+  #progress { position:absolute; left:0; bottom:0; width:100%; height:5px; background:var(--orange); transform:scaleX(0); transform-origin:left; z-index:70; }
+  .mark svg { display:block; }
+
+  #replay { position:fixed; right:16px; bottom:16px; z-index:99; background:#0008; color:#fff; border:1.5px solid #fff5; border-radius:999px;
+            padding:8px 16px; font:700 11px 'JetBrains Mono',monospace; letter-spacing:.18em; cursor:pointer; text-transform:uppercase; }
+  body.render #replay { display:none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" id="blobA"></div>
+  <div class="blob" id="blobB"></div>
+
+  <div id="scenes">
+
+    <!-- S0 logo slate -->
+    <section class="scene bg-blue" id="s0">
+      <div class="abs" style="left:0;right:0;top:250px;text-align:center">
+        <div class="mark" data-logo="260" style="display:flex;justify-content:center"></div>
+        <div class="display" id="s0name" style="font-size:120px;margin-top:20px">AIR RHOADES LLC</div>
+        <div class="kicker" id="s0k" style="color:#cfd8ff;margin-top:26px;text-indent:.32em">Onward and upward</div>
+      </div>
+    </section>
+
+    <!-- S1 hook -->
+    <section class="scene" id="s1">
+      <div class="ghost" style="left:130px;top:150px;font-size:820px">5</div>
+      <div class="abs" style="left:680px;top:300px">
+        <div class="display" id="s1a" style="font-size:230px">Steps.</div>
+        <div class="display" id="s1b" style="font-size:230px;color:var(--orange)">1 Rule.</div>
+        <div class="serif" id="s1c" style="font-size:44px;color:#c9cde0;margin-top:44px">Built so people stay in control.</div>
+      </div>
+    </section>
+
+    <!-- S2 pipeline overview -->
+    <section class="scene" id="s2">
+      <div class="abs kicker" id="s2k" style="left:120px;top:200px">The pipeline at a glance</div>
+      <div class="abs display" id="s2t" style="left:120px;top:250px;font-size:130px">Five steps. One direction.</div>
+      <div class="tl-line" style="--y:620px" id="s2line"><div class="tl-fill" id="s2fill"></div></div>
+      <div id="s2nodes"></div>
+      <svg id="plane" class="abs" width="90" height="50" viewBox="0 0 90 50" style="left:150px;top:540px"><path d="M2 25 L88 8 L60 25 L88 42 Z" fill="#f4f1ea"/><path d="M30 25 L60 25" stroke="#05060a" stroke-width="3"/></svg>
+    </section>
+
+    <!-- S3 Find -->
+    <section class="scene" id="s3">
+      <div class="ghost" style="right:80px;top:70px;font-size:300px">01</div>
+      <div class="abs kicker" id="s3k" style="left:120px;top:420px">Step 01</div>
+      <div class="abs display title" id="s3t" style="top:470px">Find investors</div>
+      <div class="abs sub" id="s3s" style="left:120px;top:640px">Web research only. Juan and Timothy verify every fit.</div>
+      <div class="abs" id="s3states" style="left:120px;top:790px"></div>
+      <div class="abs" id="radar">
+        <div class="ring" style="--i:110px"></div><div class="ring" style="--i:220px"></div>
+        <div class="cross" style="left:50%;top:0;bottom:0;width:1.5px"></div><div class="cross" style="top:50%;left:0;right:0;height:1.5px"></div>
+        <div id="sweep"></div>
+        <i class="blip" style="left:200px;top:140px"></i><i class="blip o" style="left:450px;top:230px"></i>
+        <i class="blip" style="left:330px;top:470px"></i><i class="blip" style="left:150px;top:400px"></i><i class="blip o" style="left:510px;top:420px"></i>
+        <span class="chip" style="left:360px;top:-26px">Pre-seed &amp; seed</span>
+        <span class="chip" style="left:430px;top:110px">VC firms &amp; angels</span>
+        <span class="chip fill" style="left:520px;top:300px">Aviation</span>
+        <span class="chip" style="left:440px;top:600px">Manufacturing</span>
+        <span class="chip" style="left:90px;top:640px">Advanced tech</span>
+      </div>
+      <span class="chip" id="s3out" style="left:120px;top:905px;background:#f4f1ea;color:#05060a;border-radius:999px;border-color:#f4f1ea">→ Investor file + tracker row</span>
+    </section>
+
+    <!-- S4 Check -->
+    <section class="scene" id="s4">
+      <div class="ghost" style="right:80px;top:70px;font-size:300px">02</div>
+      <div class="abs" id="doc"><div class="hd">INVESTOR FILE</div>
+        <div class="ln" style="width:78%"></div><div class="ln"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:60%"></div><div class="ln"></div><div class="ln" style="width:72%"></div></div>
+      <div class="abs" id="stamp">CLEAR</div>
+      <div class="abs kicker" id="s4k" style="left:820px;top:290px">Step 02</div>
+      <div class="abs display" id="s4t" style="left:820px;top:330px;font-size:150px">Check</div>
+      <div class="abs" style="left:820px;top:530px;display:flex;flex-direction:column;gap:44px">
+        <div class="check" id="c1"><div class="tick">✓</div><div><h3>Fact check</h3><p>Approved facts only</p></div></div>
+        <div class="check" id="c2"><div class="tick">✓</div><div><h3>Revenue-proof check</h3><p>Does this investor require revenue?</p></div></div>
+        <div class="check" id="c3"><div class="tick">✓</div><div><h3>Duplicate check</h3><p>Gmail + prior-contacts list</p></div></div>
+      </div>
+      <div class="abs sub" id="s4s" style="left:820px;top:900px;font-size:22px;max-width:900px">Contacted before? <span class="orange">Stop and ask Timothy.</span> Results noted in the tracker.</div>
+    </section>
+
+    <!-- S5 Draft -->
+    <section class="scene" id="s5">
+      <div class="ghost" style="right:80px;top:70px;font-size:300px">03</div>
+      <div class="abs" id="mail">
+        <div class="bar"><i></i><i></i><i></i><span style="margin-left:14px">NEW DRAFT</span></div>
+        <div class="row"><b>To</b>[Investor]</div>
+        <div class="row"><b>Subject</b>Air Rhoades · SkyStryder, built in Oshkosh</div>
+        <div class="body" id="mailBody">Hello [Name],<br><br>I'm Timothy Rhoades, founder of Air Rhoades in Oshkosh, Wisconsin. We're developing SkyStryder, a hybrid-electric personal VTOL aircraft…</div>
+        <div class="foot">
+          <span class="pill" id="pl1" style="background:#fff;color:#05060a">✓ Wording check passed</span>
+          <span class="pill" id="pl2" style="background:var(--orange);color:#05060a">Pending approval</span>
+          <span class="pill" style="background:#1d2237;color:#5b627c;margin-left:auto">Send</span>
+        </div>
+      </div>
+      <div class="abs kicker" id="s5k" style="left:1160px;top:360px">Step 03</div>
+      <div class="abs display" id="s5t" style="left:1160px;top:400px;font-size:150px">Draft</div>
+      <div class="abs sub" id="s5s" style="left:1160px;top:590px;max-width:600px;font-size:26px">Templates and approved facts only. Saved as a Gmail draft.</div>
+      <div class="abs display orange" id="s5c" style="left:1160px;top:740px;font-size:64px">Claude drafts_</div>
+    </section>
+
+    <!-- S6 Review & send -->
+    <section class="scene bg-blue" id="s6">
+      <div class="ghost" style="right:80px;top:70px;font-size:300px;-webkit-text-stroke-color:#3350ff">04</div>
+      <div class="abs kicker" style="left:120px;top:150px;color:#fff;opacity:.8" id="s6k">Step 04</div>
+      <div class="abs display" id="s6t" style="left:120px;top:190px;font-size:150px">Review &amp; send</div>
+      <div class="card" id="cJ" style="left:120px;background:#05060a"><div class="k orange">Review</div><h3>Juan</h3><p>Reads every draft, in full, in the chat.</p>
+        <span class="pill" id="ok" style="position:absolute;right:30px;top:30px;background:#fff;color:#05060a;padding:8px 20px">OK ✓</span></div>
+      <div class="card" id="cT" style="left:800px;background:#f4f1ea;color:#05060a"><div class="k" style="color:#555">Send</div><h3>Timothy</h3><p>Presses send. Sending is the approval.</p>
+        <span class="pill" id="sendp" style="position:absolute;right:30px;top:30px;background:var(--orange);color:#fff;padding:8px 22px">Send</span></div>
+      <div class="abs sub" id="s6log" style="left:800px;top:640px;font-size:22px;color:#dfe5ff">Every send is logged in the tracker.</div>
+      <div class="abs display" id="s6big" style="left:120px;top:730px;font-size:210px">People send.</div>
+    </section>
+
+    <!-- S7 Watch & follow up -->
+    <section class="scene" id="s7">
+      <div class="ghost" style="right:80px;top:70px;font-size:300px">05</div>
+      <div class="abs kicker" id="s7k" style="left:120px;top:250px">Step 05</div>
+      <div class="abs display" id="s7t" style="left:120px;top:290px;font-size:150px">Watch &amp; follow up</div>
+      <div class="abs chip hot" id="s7call" style="left:560px;top:520px">Reply → follow-ups stop. Timothy takes over.</div>
+      <div class="tl-line" style="--y:680px"><div class="tl-fill" id="s7fill"></div></div>
+      <div id="s7nodes"></div>
+      <div class="abs sub" id="s7s" style="left:240px;top:850px;font-size:24px;max-width:1400px">Friday reply sweep reads Gmail and updates the tracker. “Not now” → try again in 6 months. Clear “no” → a thank-you, then stop.</div>
+    </section>
+
+    <!-- S8 tracker -->
+    <section class="scene" id="s8">
+      <div class="abs kicker" id="s8k" style="left:120px;top:150px">One tracker, every investor</div>
+      <div class="abs display" id="s8t" style="left:120px;top:195px;font-size:96px;max-width:1500px">Always know where it stands.</div>
+      <div class="abs kicker mute" id="s8g" style="left:120px;top:540px;color:var(--muted)">Goal</div>
+      <div class="abs display" id="s8n" style="left:120px;top:580px;font-size:230px">0</div>
+      <div class="abs display orange" id="s8l" style="left:120px;top:800px;font-size:60px">Replies a month</div>
+      <div class="abs" id="sheet">
+        <div class="ttl">WISCONSIN | INVESTOR TRACKER</div>
+        <div class="th"></div>
+        <div id="rows"></div>
+      </div>
+      <div class="chip" id="chx" style="left:900px;top:130px;background:#f4f1ea;color:#05060a;border-color:#f4f1ea">Excel tracker</div>
+      <div class="chip fill" id="chb" style="left:1090px;top:130px">Build script</div>
+      <div id="kpis"></div>
+    </section>
+
+    <!-- S9 phone -->
+    <section class="scene bg-warm" id="s9">
+      <div class="abs kicker" id="s9k" style="left:120px;top:210px">Built for this pipeline</div>
+      <div class="abs display" id="s9t" style="left:120px;top:250px;font-size:170px">AR Investors</div>
+      <div class="abs serif" id="s9s" style="left:120px;top:440px;font-size:50px;color:#e4e7f3">The whole pipeline, in your pocket.</div>
+      <div class="abs" style="left:120px;top:490px;width:1000px">
+        <div class="bullet"><i></i><div><h4>Live from the tracker</h4><p>Rebuilt every 10 minutes</p></div></div>
+        <div class="bullet"><i></i><div><h4>Home Wi-Fi only</h4><p>Opened through a private link</p></div></div>
+        <div class="bullet"><i></i><div><h4>Read-only</h4><p>Investor data stays on the company computer</p></div></div>
+      </div>
+      <div class="abs" id="phone">
+        <div style="font-weight:700;font-size:19px;letter-spacing:.06em;color:#fff">AR INVESTORS | TRACKER</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px">
+          <div style="border:1.5px solid #2a3150;padding:18px"><div class="display" style="font-size:64px">10</div><div style="font-size:13px;color:#8d93a6;letter-spacing:.14em">INVESTORS</div></div>
+          <div style="border:1.5px solid #2a3150;padding:18px"><div class="display" style="font-size:64px">3</div><div style="font-size:13px;color:#8d93a6;letter-spacing:.14em">DRAFTED</div></div>
+          <div style="border:1.5px solid #2a3150;padding:18px"><div class="display" style="font-size:64px">1</div><div style="font-size:13px;color:#8d93a6;letter-spacing:.14em">APPROVED</div></div>
+          <div style="border:1.5px solid #2a3150;padding:18px"><div class="display" style="font-size:64px">1</div><div style="font-size:13px;color:#8d93a6;letter-spacing:.14em">SENT</div></div>
+        </div>
+        <div style="margin-top:36px;font-size:14px;letter-spacing:.14em;color:#8d93a6">WISCONSIN PROGRESS</div>
+        <div style="height:12px;background:#1a2038;margin-top:12px"><div id="pbar" style="height:100%;width:62%;background:var(--orange);transform-origin:left"></div></div>
+        <div style="margin-top:46px;font-size:14px;letter-spacing:.14em;color:#8d93a6">WHAT IS WAITING</div>
+        <div id="pbtn" style="margin-top:14px;background:var(--blue);padding:18px 20px;font-size:20px;font-weight:700;color:#fff">Review new draft →</div>
+      </div>
+    </section>
+
+    <!-- S10 close -->
+    <section class="scene" id="s10">
+      <div class="abs" style="left:0;right:0;top:190px;text-align:center">
+        <div class="mark" data-logo="240" style="display:flex;justify-content:center"></div>
+        <div class="display" id="s10n" style="font-size:96px;margin-top:20px">Air Rhoades LLC</div>
+        <div class="kicker" id="s10k" style="color:var(--muted);margin-top:18px;text-indent:.32em">Onward and upward</div>
+        <div class="serif" id="s10t" style="font-size:52px;color:#dfe3f2;margin-top:70px">The right partners, the right way.</div>
+        <div class="kicker" id="s10f" style="font-size:15px;color:#6f7690;margin-top:56px;text-indent:.32em">SkyStryder · Air Rhoades LLC · Oshkosh, Wisconsin</div>
+      </div>
+    </section>
+
+    <div id="frame"><div class="crop" id="cTL"></div><div class="crop" id="cTR"></div><div class="crop" id="cBL"></div><div class="crop" id="cBR"></div></div>
+    <div id="baseline"></div>
+  </div>
+
+  <div id="fx"><div class="panel" id="p1"></div><div class="panel" id="p2"></div><div class="panel" id="p3"></div><div class="panel" id="p4"></div><div class="panel" id="p5"></div></div>
+  <div id="flash"></div>
+  <div class="grain"></div>
+  <div class="hud" id="hudL"><span class="mark" data-logo="34"></span><span>Air Rhoades LLC</span></div>
+  <div class="hud" id="hudR">Investor outreach pipeline</div>
+  <div class="hud" id="hudStep"></div>
+  <div class="hud" id="hudTime">00:00</div>
+  <div id="progress"></div>
+</div>
+<button id="replay">↻ Replay</button>
+
+<script src="vendor/gsap.min.js"></script>
+<script>
+/* ---------- helpers (adapted from motion-skills showcase) ---------- */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => gsap.utils.toArray(s);
+function splitChars(el) {
+  const t = el.textContent; el.textContent = '';
+  for (const ch of t) { const s = document.createElement('span'); s.className = 'char'; s.innerHTML = ch === ' ' ? '&nbsp;' : ch; el.appendChild(s); }
+  return $$(`#${el.id} .char`);
+}
+const chars = (id) => $$(`#${id} .char`);
+
+/* scale 1920x1080 design canvas to viewport */
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $('#stage').style.transform = `translate(-50%,-50%) scale(${s})`; }
+addEventListener('resize', fit); fit();
+
+/* logo mark: stars, wings, AR monogram */
+function logo(h) {
+  const w = h * 1.5;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 300 200" fill="none">
+    <g fill="#f4f1ea"><path d="M150 6l6 14h15l-12 9 5 14-14-9-14 9 5-14-12-9h15z"/><path d="M104 28l4 10h11l-9 7 3 11-9-7-9 7 3-11-9-7h11z" transform="scale(.8) translate(-4 4)"/><path d="M196 28l4 10h11l-9 7 3 11-9-7-9 7 3-11-9-7h11z" transform="scale(.8) translate(44 4)"/></g>
+    <g stroke="#f4f1ea" stroke-width="13" stroke-linecap="square">
+      <path d="M8 84H100M24 108H100M44 132H100"/><path d="M292 84H200M276 108H200M256 132H200"/></g>
+    <text x="150" y="178" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="150" fill="#f4f1ea">AR</text></svg>`;
+}
+$$('[data-logo]').forEach(el => el.innerHTML = logo(+el.dataset.logo));
+
+/* build repeated components */
+(function build() {
+  const xs = [240, 600, 960, 1320, 1680], names = ['Find', 'Check', 'Draft', 'Review & send', 'Follow up'];
+  $('#s2nodes').innerHTML = xs.map((x, i) => `<div class="nnum" id="n2num${i}" style="left:${x}px;top:540px">0${i + 1}</div><div class="node" id="n2n${i}" style="left:${x}px;top:620px"></div><div class="nlabel" id="n2l${i}" style="left:${x}px;top:670px">${names[i]}</div>`).join('');
+  const t = [['Sent', 'Week 0'], ['Follow-up 1', '+7 days'], ['Follow-up 2', '+7 days'], ['Follow-up 3', '+7 days'], ['Archive', 'No response']];
+  $('#s7nodes').innerHTML = xs.map((x, i) => `<div class="node" id="n7n${i}" style="left:${x}px;top:680px"></div><div class="nlabel" id="n7l${i}" style="left:${x}px;top:730px">${t[i][0]}<small>${t[i][1]}</small></div>`).join('');
+  $('#s3states').innerHTML = `<div class="kicker mute" style="font-size:14px;color:var(--muted);margin-bottom:14px">Order of states</div>` + ['Wisconsin', 'Illinois', 'Florida', 'North Carolina', 'Alabama'].map((s, i) => `<span class="chip st ${i ? '' : 'hot'}" style="position:static;display:inline-block;margin-right:10px;font-size:13px;padding:8px 14px">${s}</span>`).join('');
+  $('#sheet .th').innerHTML = Array.from({ length: 6 }, () => '<i style="margin:24px 18px;height:12px;background:rgba(255,255,255,.55);border-radius:3px"></i>').join('');
+  $('#rows').innerHTML = Array.from({ length: 6 }, () => '<div class="tr">' + '<i></i>'.repeat(6) + '</div>').join('') + '<div class="tr tot">' + '<i></i>'.repeat(6) + '</div>';
+  const k = [[10, 'Investors'], [3, 'Drafted'], [1, 'Approved'], [1, 'Sent'], [1, 'Follow-up'], [0, 'Replied'], [1, 'Archived']];
+  $('#kpis').innerHTML = k.map((v, i) => `<div class="kpi" style="left:${120 + i * 242}px"><b ${i === 0 ? '' : ''}>${v[0]}</b><span>${v[1]}</span></div>`).join('');
+})();
+
+/* split every animated headline */
+['s0name','s1a','s1b','s2t','s3t','s4t','s5t','s5c','s6t','s6big','s7t','s8t','s8l','s9t','s10n'].forEach(id => splitChars($('#' + id)));
+
+/* ---------- initial state ---------- */
+gsap.set('.scene', { autoAlpha: 0 });
+gsap.set(['#frame', '#baseline', '.crop'], { autoAlpha: 0 });
+gsap.set('#baseline', { scaleX: 0 });
+
+/* ---------- transitions: each returns the time the NEW scene may start ---------- */
+const swap = (tl, from, to, t) => { tl.set(from, { autoAlpha: 0 }, t).set(to, { autoAlpha: 1 }, t); };
+
+function tImplode(tl, T, from, to, id) {            // chars spiral into a point
+  tl.to(chars(id), { scale: 0, rotation: 160, opacity: 0, filter: 'blur(6px)', stagger: { each: .02, from: 'edges' }, duration: .5, ease: 'power3.in' }, T);
+  tl.to('#flash', { opacity: .35, duration: .05 }, T + .5).to('#flash', { opacity: 0, duration: .3 }, T + .55);
+  swap(tl, from, to, T + .6); return T + .6;
+}
+function tBands(tl, T, from, to, colors) {          // skewed colour bands sweep up
+  const b = ['#p1', '#p2', '#p3'];
+  tl.set(b, { visibility: 'visible', left: -100, width: 2120, height: 1300, top: 0, skewY: -7, yPercent: 135, backgroundColor: (i) => colors[i] }, T - .01);
+  tl.to(b, { yPercent: -135, duration: .7, stagger: .08, ease: 'power3.inOut' }, T).set(b, { visibility: 'hidden' }, T + 1.0);
+  swap(tl, from, to, T + .45); return T + .45;
+}
+function tWhip(tl, T, from, to) {                   // whip-pan blur on the scenes layer (HUD stays put)
+  tl.to('#scenes', { x: -260, filter: 'blur(14px)', duration: .17, ease: 'power2.in' }, T)
+    .set('#scenes', { x: 280 }, T + .17).call(() => {}, null, T + .17);
+  swap(tl, from, to, T + .17);
+  tl.to('#scenes', { x: 0, filter: 'blur(0px)', duration: .38, ease: 'power3.out' }, T + .17);
+  return T + .17;
+}
+function tShutter(tl, T, from, to, colors) {        // venetian shutter
+  const b = ['#p1', '#p2', '#p3', '#p4'];
+  tl.set(b, { visibility: 'visible', left: 0, width: 1920, height: 272, top: (i) => i * 270, backgroundColor: (i) => colors[i], scaleY: 0, transformOrigin: 'top center' }, T - .01);
+  tl.to(b, { scaleY: 1, duration: .26, stagger: .05, ease: 'power2.in' }, T);
+  swap(tl, from, to, T + .42);
+  tl.set(b, { transformOrigin: 'bottom center' }, T + .43).to(b, { scaleY: 0, duration: .32, stagger: .05, ease: 'power2.out' }, T + .45).set(b, { visibility: 'hidden' }, T + .95);
+  return T + .42;
+}
+function tIris(tl, T, from, to, color) {            // circular wipe that becomes the new background
+  tl.set('#p5', { visibility: 'visible', left: 960, top: 540, width: 2900, height: 2900, xPercent: -50, yPercent: -50, borderRadius: '50%', backgroundColor: color, scale: 0 }, T - .01);
+  tl.to('#p5', { scale: 1, duration: .6, ease: 'power3.inOut' }, T);
+  swap(tl, from, to, T + .6); tl.set('#p5', { visibility: 'hidden' }, T + .62);
+  return T + .6;
+}
+
+/* ---------- scene-intro helpers ---------- */
+const up   = (tl, id, T, o = {}) => tl.from(chars(id), { yPercent: 120, rotateX: -80, opacity: 0, stagger: { each: .035, from: 'start' }, duration: .6, ease: 'back.out(1.6)', ...o }, T);
+const rise = (tl, sel, T, o = {}) => tl.from(sel, { y: 36, opacity: 0, duration: .55, ease: 'power3.out', ...o }, T);
+
+/* HUD step labels by time */
+const HUD = [];
+
+function buildMaster() {
+  const tl = gsap.timeline({ defaults: { ease: 'power4.out' }, paused: true });
+  let T = 0, t;
+
+  /* ambient drift lives INSIDE the master so seeking is deterministic */
+
+  /* S0 logo slate */
+  tl.set('#s0', { autoAlpha: 1 }, 0);
+  tl.from('#s0 .mark svg', { scale: .6, opacity: 0, rotateX: -60, duration: .9, ease: 'back.out(1.5)' }, .1);
+  up(tl, 's0name', .45, { stagger: { each: .04, from: 'center' } });
+  rise(tl, '#s0k', .95);
+  t = tImplode(tl, 2.05, '#s0', '#s1', 's0name');
+  tl.to('#s0 .mark svg', { scale: 0, rotation: 90, opacity: 0, duration: .5, ease: 'power3.in' }, 2.05);
+
+  /* S1 hook */
+  T = t; HUD.push([T, '']);
+  tl.from('#s1 .ghost', { scale: 1.4, opacity: 0, duration: 1.1, ease: 'power3.out' }, T);
+  up(tl, 's1a', T + .1); up(tl, 's1b', T + .3);
+  tl.from(chars('s1b').slice(0, 1), { scale: 2.2, duration: .4, ease: 'back.out(2)' }, T + .35);
+  rise(tl, '#s1c', T + 1.0);
+  tl.to('#stage', { x: 6, duration: .05, yoyo: true, repeat: 4 }, T + .75).to('#stage', { x: 0, duration: .05 }, T + 1.05);
+  t = tBands(tl, T + 3.2, '#s1', '#s2', ['#3d5bff', '#f4f1ea', '#ff6a3d']);
+
+  /* S2 pipeline */
+  T = t; HUD.push([T, 'Overview']);
+  rise(tl, '#s2k', T); up(tl, 's2t', T + .1, { stagger: .02 });
+  tl.from('#s2line', { scaleX: 0, transformOrigin: 'left', duration: .6, ease: 'power3.inOut' }, T + .5);
+  tl.from('#plane', { x: -120, opacity: 0, duration: .5 }, T + .7);
+  [0, 1, 2, 3, 4].forEach(i => {
+    const tt = T + 1.0 + i * .7;
+    tl.from(`#n2num${i}, #n2l${i}`, { y: 24, opacity: 0, duration: .4 }, tt - .2);
+    tl.fromTo(`#n2n${i}`, { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .35, ease: 'back.out(3)' }, tt - .2);
+    tl.to(`#n2n${i}`, { backgroundColor: '#3d5bff', duration: .2 }, tt + .05);
+    if (i < 4) tl.to('#s2fill', { scaleX: (i + 1) / 4, duration: .7, ease: 'none' }, tt);
+  });
+  tl.to('#plane', { x: 1530, y: -2, duration: 2.8, ease: 'power1.inOut' }, T + 1.0);
+  tl.to('#n2n3', { backgroundColor: '#ff6a3d', borderColor: '#ff6a3d', duration: .2 }, T + 3.8);
+  t = tWhip(tl, T + 4.9, '#s2', '#s3');
+
+  /* S3 find */
+  T = t; HUD.push([T, 'Step 01 / 05']);
+  tl.from('#s3 .ghost', { xPercent: 30, opacity: 0, duration: .8 }, T);
+  rise(tl, '#s3k', T + .05); up(tl, 's3t', T + .1);
+  rise(tl, '#s3s', T + .6); rise(tl, '#s3states', T + 1.1); rise(tl, '#s3out', T + 2.4);
+  tl.from('#radar', { scale: .6, opacity: 0, duration: .8, ease: 'back.out(1.4)' }, T);
+  tl.fromTo('#sweep', { rotation: 0 }, { rotation: 720, duration: 4.0, ease: 'none' }, T);
+  $$('#radar .blip').forEach((b, i) => tl.from(b, { scale: 0, duration: .35, ease: 'back.out(4)' }, T + .6 + i * .5));
+  $$('#radar .chip').forEach((c, i) => tl.from(c, { scale: .6, opacity: 0, duration: .4, ease: 'back.out(2)' }, T + .5 + i * .3));
+  t = tShutter(tl, T + 3.7, '#s3', '#s4', ['#3d5bff', '#ff6a3d', '#0a2fe0', '#f4f1ea']);
+
+  /* S4 check */
+  T = t; HUD.push([T, 'Step 02 / 05']);
+  tl.from('#s4 .ghost', { xPercent: 30, opacity: 0, duration: .8 }, T);
+  tl.from('#doc', { x: -300, rotation: -16, opacity: 0, duration: .9, ease: 'back.out(1.3)' }, T);
+  tl.from('#doc .ln', { scaleX: 0, transformOrigin: 'left', stagger: .08, duration: .4 }, T + .6);
+  rise(tl, '#s4k', T + .1); up(tl, 's4t', T + .15);
+  ['#c1', '#c2', '#c3'].forEach((c, i) => {
+    const tt = T + .9 + i * .55;
+    tl.from(c, { x: 60, opacity: 0, duration: .45 }, tt);
+    tl.from(c + ' .tick', { scale: 0, rotation: -120, duration: .4, ease: 'back.out(3)' }, tt + .25);
+  });
+  tl.fromTo('#stamp', { scale: 3.2, opacity: 0, rotation: -2 }, { scale: 1, opacity: 1, rotation: -12, duration: .22, ease: 'power4.in' }, T + 2.7);
+  tl.to('#stage', { y: 8, duration: .05, yoyo: true, repeat: 3 }, T + 2.92).to('#stage', { y: 0, duration: .05 }, T + 3.15);
+  rise(tl, '#s4s', T + 3.0);
+  t = tBands(tl, T + 4.1, '#s4', '#s5', ['#ff6a3d', '#f4f1ea', '#0a2fe0']);
+
+  /* S5 draft */
+  T = t; HUD.push([T, 'Step 03 / 05']);
+  tl.from('#s5 .ghost', { xPercent: 30, opacity: 0, duration: .8 }, T);
+  tl.from('#mail', { y: 120, opacity: 0, duration: .8 }, T);
+  const body = $('#mailBody'); const html = body.innerHTML; body.innerHTML = '';
+  const bodyChars = []; html.split(/(<br>)/).forEach(part => { if (part === '<br>') body.appendChild(document.createElement('br')); else for (const ch of part) { const s = document.createElement('span'); s.textContent = ch; s.style.opacity = 0; body.appendChild(s); bodyChars.push(s); } });
+  tl.to(bodyChars, { opacity: 1, duration: .01, stagger: .018, ease: 'none' }, T + .8);
+  rise(tl, '#s5k', T + .3); up(tl, 's5t', T + .35); rise(tl, '#s5s', T + .9);
+  tl.from(chars('s5c'), { opacity: 0, duration: .01, stagger: .07, ease: 'none' }, T + 1.6);
+  tl.from('#pl1', { scale: 0, duration: .4, ease: 'back.out(3)' }, T + 3.3).from('#pl2', { scale: 0, duration: .4, ease: 'back.out(3)' }, T + 3.6);
+  t = tIris(tl, T + 4.2, '#s5', '#s6', '#0a2fe0');
+
+  /* S6 review & send */
+  T = t; HUD.push([T, 'Step 04 / 05']);
+  rise(tl, '#s6k', T); up(tl, 's6t', T + .05);
+  tl.from('#cJ', { x: -200, opacity: 0, duration: .6 }, T + .5).from('#cT', { x: 200, opacity: 0, duration: .6 }, T + .75);
+  tl.from('#ok', { scale: 0, duration: .35, ease: 'back.out(4)' }, T + 1.4);
+  tl.to('#sendp', { scale: 1.12, duration: .12, yoyo: true, repeat: 3 }, T + 1.9);
+  rise(tl, '#s6log', T + 2.1);
+  tl.from(chars('s6big'), { scale: 2.4, opacity: 0, stagger: .03, duration: .4, ease: 'back.out(2)' }, T + 2.5);
+  tl.to('#stage', { x: 7, duration: .05, yoyo: true, repeat: 4 }, T + 2.6).to('#stage', { x: 0, duration: .05 }, T + 2.9);
+  t = tWhip(tl, T + 4.1, '#s6', '#s7');
+
+  /* S7 follow up */
+  T = t; HUD.push([T, 'Step 05 / 05']);
+  tl.from('#s7 .ghost', { xPercent: 30, opacity: 0, duration: .8 }, T);
+  rise(tl, '#s7k', T); up(tl, 's7t', T + .05, { stagger: .02 });
+  tl.from('#s7 .tl-line', { scaleX: 0, transformOrigin: 'left', duration: .6 }, T + .5);
+  [0, 1, 2, 3, 4].forEach(i => {
+    const tt = T + .9 + i * .55;
+    tl.fromTo(`#n7n${i}`, { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .35, ease: 'back.out(3)' }, tt - .1);
+    tl.from(`#n7l${i}`, { y: 20, opacity: 0, duration: .4 }, tt);
+    tl.to(`#n7n${i}`, { backgroundColor: '#3d5bff', duration: .2 }, tt + .15);
+    if (i < 4) tl.to('#s7fill', { scaleX: (i + 1) / 4, duration: .55, ease: 'none' }, tt + .15);
+  });
+  tl.from('#s7call', { y: -30, opacity: 0, scale: .9, duration: .5, ease: 'back.out(2)' }, T + 2.4);
+  rise(tl, '#s7s', T + 3.3);
+  t = tShutter(tl, T + 4.5, '#s7', '#s8', ['#ff6a3d', '#0a2fe0', '#3d5bff', '#f4f1ea']);
+
+  /* S8 tracker */
+  T = t; HUD.push([T, 'The tracker']);
+  rise(tl, '#s8k', T); up(tl, 's8t', T + .05, { stagger: .02 });
+  tl.from('#sheet', { x: 160, opacity: 0, duration: .8 }, T + .4);
+  tl.from('#sheet .tr', { opacity: 0, x: 40, stagger: .1, duration: .4 }, T + .8);
+  tl.from('#chx', { y: -20, opacity: 0, duration: .4 }, T + 1.0).from('#chb', { y: -20, opacity: 0, duration: .4 }, T + 1.2);
+  rise(tl, '#s8g', T + 1.0);
+  const num = { v: 0 }; tl.to(num, { v: 23, duration: 1.4, ease: 'power2.out', onUpdate: () => { $('#s8n').textContent = Math.round(num.v); } }, T + 1.2);
+  tl.from(chars('s8l'), { opacity: 0, yPercent: 100, stagger: .03, duration: .4 }, T + 2.4);
+  tl.to('#sheet', { y: -30, opacity: .35, duration: .6, ease: 'power2.inOut' }, T + 3.2);
+  tl.from('.kpi', { y: 60, opacity: 0, stagger: .08, duration: .5 }, T + 3.4);
+  tl.fromTo('.kpi:first-child', { borderColor: '#26305a' }, { borderColor: '#ff6a3d', duration: .3 }, T + 4.2);
+  t = tIris(tl, T + 5.3, '#s8', '#s9', '#07080d');
+
+  /* S9 phone */
+  T = t; HUD.push([T, 'On your phone']);
+  rise(tl, '#s9k', T); up(tl, 's9t', T + .05); rise(tl, '#s9s', T + .6);
+  tl.from('.bullet', { x: -60, opacity: 0, stagger: .35, duration: .5 }, T + 1.0);
+  tl.from('#phone', { y: 260, rotation: 6, opacity: 0, duration: .9, ease: 'back.out(1.2)' }, T + .2);
+  tl.from('#pbar', { scaleX: 0, duration: 1.0, ease: 'power2.out' }, T + 1.2);
+  tl.fromTo('#pbtn', { scale: 1 }, { scale: 1.04, duration: .35, yoyo: true, repeat: 3 }, T + 2.4);
+  t = tWhip(tl, T + 4.3, '#s9', '#s10');
+
+  /* S10 close: signature crop-mark frame */
+  T = t; HUD.push([T, 'Air Rhoades']);
+  tl.set('#frame', { autoAlpha: 1 }, T);
+  const off = { '#cTL': [-40, -40], '#cTR': [40, -40], '#cBL': [-40, 40], '#cBR': [40, 40] };
+  Object.entries(off).forEach(([s, [x, y]]) => tl.fromTo(s, { autoAlpha: 0, x, y, scale: 1.6 }, { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: .45 }, T + .1));
+  tl.fromTo('#baseline', { autoAlpha: 0, scaleX: 0 }, { autoAlpha: 1, scaleX: 1, duration: .6, ease: 'power3.inOut' }, T + .5);
+  tl.from('#s10 .mark svg', { scale: .6, opacity: 0, rotateX: -60, duration: .9, ease: 'back.out(1.5)' }, T);
+  up(tl, 's10n', T + .35, { stagger: { each: .04, from: 'center' } });
+  rise(tl, '#s10k', T + .9); rise(tl, '#s10t', T + 1.3); rise(tl, '#s10f', T + 1.8);
+  tl.to('#s10 .mark svg', { scale: 1.03, duration: 2.2, ease: 'sine.inOut' }, T + 1.0);
+  const END = T + 4.2;
+  tl.to({}, { duration: .01 }, END - .01);                       // pin total duration to END
+  tl.to('#blobA', { x: 220, y: 200, duration: END, ease: 'sine.inOut' }, 0).to('#blobB', { x: -260, y: -160, duration: END, ease: 'sine.inOut' }, 0);
+
+  /* HUD: progress, timecode, step label — all derived from time ⇒ seek-safe */
+  const stepEl = $('#hudStep'), timeEl = $('#hudTime'), prog = $('#progress'), hudChrome = $$('#hudL,#hudR,#hudStep,#hudTime,#progress');
+  tl.eventCallback('onUpdate', () => {
+    const now = tl.time(), tot = tl.duration();
+    prog.style.transform = `scaleX(${Math.min(1, now / tot)})`;
+    const m = Math.floor(now / 60), s = Math.floor(now % 60);
+    timeEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')} / ${String(Math.floor(tot / 60)).padStart(2, '0')}:${String(Math.floor(tot % 60)).padStart(2, '0')}`;
+    let lab = ''; HUD.forEach(([st, l]) => { if (now >= st) lab = l; }); stepEl.textContent = lab;
+    const hide = now < 2.6 || now > tot - 4.4; hudChrome.forEach(e => e.style.opacity = hide ? 0 : 1);
+  });
+  return tl;
+}
+
+const master = buildMaster();
+window.__master = master;                    // used by render.mjs to seek frame-by-frame
+if (location.hash === '#render') document.body.classList.add('render'); else master.play(0);
+$('#replay').addEventListener('click', () => master.restart());
+</script>
+</body>
+</html>
