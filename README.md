@@ -43,3 +43,14 @@ python3 -m http.server 8000
 - **Get in touch** (top-right button, not a nav tab): contact form that composes a pre-filled
   email — this is a static file with no backend, so there's nothing to wire it to yet — plus a
   linked LinkedIn URL styled as a violet monospace identifier.
+
+
+## New multi-page site (added on this branch)
+
+`index.html` is now the home page: a scroll-through of the whole portfolio with a
+timeline on the right. Each section opens its own dedicated page:
+`experience.html`, `projects.html` (with 11 `project-*.html` case studies),
+`client-work.html`, `about.html` and `contact.html`. Shared assets live in
+`css/`, `js/` and `img/`. SEO/AEO/GEO files: `robots.txt`, `sitemap.xml`,
+`llms.txt`, `favicon.svg`. The earlier single-file site is still at
+`jp-portfolio.html`.
