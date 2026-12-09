@@ -141,3 +141,9 @@ a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pink);outline-o
 @media(max-width:700px){.sf-grid{grid-template-columns:1fr}}
 
 @media(max-width:1000px) and (min-width:701px){.tl .it{width:calc(50% - 34px)}.tl .it:nth-child(even){margin-left:calc(50% + 34px)}.tl .it:before{width:24px;height:24px}.tl .it:nth-child(odd):before{right:-47px}.tl .it:nth-child(even):before{left:-47px}.tl .card{padding:18px 18px}.tl .card li{font-size:14px}}
+
+/* video walkthrough */
+.vid{border:5px solid var(--ink);box-shadow:9px 9px 0 var(--pink);background:var(--card)}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-bottom:5px solid var(--ink)}
+.vid .vcap{font:600 15px/1.55 Inter;color:#2b3350;padding:16px 20px}
+.vid video p{color:#fff;padding:20px}
