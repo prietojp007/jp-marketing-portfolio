@@ -2,6 +2,7 @@
    Up to three soft circles at a time swap the hoodie for the black sweater in different spots, then fade back. */
 (function(){
 if(!window.__M||window.__RM)return;
+function startPulse(){if(window.__splashOK)return;
 var targets=[].slice.call(document.querySelectorAll('.pulse-av,#av'));
 if(!targets.length)return;
 document.querySelectorAll('.stick').forEach(function(e){e.textContent='Watch the outfit change'});
@@ -55,4 +56,6 @@ targets.forEach(function(box){
  wake();
  if(!window.__pulse)window.__pulse={spawn:spawn};
 });
+}
+window.addEventListener('load',function(){setTimeout(startPulse,2600)});
 })();
