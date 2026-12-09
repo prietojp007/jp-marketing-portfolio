@@ -148,3 +148,15 @@ a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pink);outline-o
 .vid .vcap{font:600 15px/1.55 Inter;color:#2b3350;padding:16px 20px}
 .vid video p{color:#fff;padding:20px}
 .pimg img[src*="titans-day-of-giving-photo"]{object-position:50% 22%}
+
+/* interaction hints on the social post galleries */
+.aghint{font:800 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:#1d2f73;margin:-8px 0 18px;background:rgba(246,240,225,.92);display:inline-block;padding:7px 14px;border-left:5px solid var(--pink)}
+.aghint .t{display:none}
+@media(hover:none){.aghint .m{display:none}.aghint .t{display:inline}}
+.ag-panel__hint{position:absolute;top:12px;right:12px;z-index:3;min-width:36px;height:36px;padding:0 10px;display:flex;align-items:center;justify-content:center;border:3px solid var(--ink);background:var(--yellow);color:var(--ink);font:400 18px Bangers,Inter;letter-spacing:.06em;box-shadow:3px 3px 0 var(--ink);border-radius:20px;pointer-events:none;white-space:nowrap}
+.ag-panel__hint:before{content:"+";font-size:26px;line-height:1;margin-top:-2px}
+.ag-panel:not(.ag-panel--active) .ag-panel__hint{animation:aghp 1.7s ease-in-out infinite}
+.ag-panel--active .ag-panel__hint{background:var(--pink);color:#fff}
+.ag-panel--active .ag-panel__hint:before{content:"⤢ Click to enlarge";font-size:17px;margin-top:0}
+@keyframes aghp{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.ag-panel:not(.ag-panel--active) .ag-panel__hint{animation:none}}
