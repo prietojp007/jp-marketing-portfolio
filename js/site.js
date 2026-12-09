@@ -1,4 +1,4 @@
-(function(){
+(function(){if(!document.body.dataset.layers&&!window.__M)return;
 var BX=[[1.33, 1.33, 588.67, 402.0], [452.0, 1.33, 547.33, 418.67], [418.0, 369.33, 581.33, 292.67], [7.33, 347.33, 530.0, 346.0], [493.33, 617.33, 506.0, 312.0], [8.0, 652.0, 571.33, 279.33], [400.0, 887.33, 595.33, 300.67], [7.33, 887.33, 492.0, 332.67], [1.33, 1132.0, 998.0, 357.33]],S=1.92,NP=9;
 var bg=document.getElementById('bg'),bgs=document.getElementById('bgs'),rot=document.getElementById('rot'),pg=document.getElementById('pg');
 var ids=(document.body.dataset.layers||'0,1,2').split(',');var PH=!!window.__M;if(PH)ids=ids.slice(0,1);var NL=ids.length,lay=[];var K=PH?Math.max(innerWidth,380)/1000*1.5:S,F=K/1.92;
