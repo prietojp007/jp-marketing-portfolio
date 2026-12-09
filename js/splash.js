@@ -80,9 +80,9 @@ function frame(now){raf=0;
  if(now-lastAct<(2.2*CFG.trail+.4)*1000)raf=requestAnimationFrame(frame);else{dye.read=dye.read;gl.bindFramebuffer(gl.FRAMEBUFFER,dye.read.fbo);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);render()}}
 function wake(){lastAct=performance.now();if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
 function loc(e){var r=cv.getBoundingClientRect();if(!r.width)return null;var x=(e.clientX-r.left)/r.width,y=1-(e.clientY-r.top)/r.height;if(x<0||x>1||y<0||y>1)return null;return{x:x,y:y}}
-addEventListener('pointermove',function(e){if(!window.__aboutOn||!tB)return;var p=loc(e);if(!p){ptr.ready=false;return}
+addEventListener('pointermove',function(e){if(PH||!window.__aboutOn||!tB)return;var p=loc(e);if(!p){ptr.ready=false;return}
  if(!ptr.ready){ptr.x=ptr.px=p.x;ptr.y=ptr.py=p.y;ptr.ready=true;return}ptr.x=p.x;ptr.y=p.y;ptr.moved=true;wake()},{passive:true});
-addEventListener('pointerdown',function(e){if(!window.__aboutOn||!tB)return;var p=loc(e);if(!p)return;bursts.push(p);wake()},{passive:true});
+addEventListener('pointerdown',function(e){if(PH||!window.__aboutOn||!tB)return;var p=loc(e);if(!p)return;bursts.push(p);wake()},{passive:true});
 function ready(){if(loaded<2)return;if(getComputedStyle(av).position==='static')av.style.position='relative';
  av.insertBefore(cv,av.firstChild);av.style.background='none';var im0=av.querySelector('img');if(im0&&im0.parentNode===av)im0.style.visibility='hidden';
  render();window.__splashOK=true;
