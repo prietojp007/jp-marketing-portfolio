@@ -52,5 +52,10 @@ timeline on the right. Each section opens its own dedicated page:
 `experience.html`, `projects.html` (with 11 `project-*.html` case studies),
 `client-work.html`, `about.html` and `contact.html`. Shared assets live in
 `css/`, `js/` and `img/`. SEO/AEO/GEO files: `robots.txt`, `sitemap.xml`,
-`llms.txt`, `favicon.svg`. The earlier single-file site is still at
-`jp-portfolio.html`.
+`llms.txt`, `favicon.svg`. The earlier single-file site is archived at
+`_archive/jp-portfolio-old.html` (not published), and `jp-portfolio.html` now redirects to the new home page.
+
+## Rolling back
+
+The previous live site is commit `2c3d1f6`. To restore it, revert the commit that merged the new site
+into `main`, or check out `2c3d1f6` and push it to `main`.
