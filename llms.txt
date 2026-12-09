@@ -1,14 +1,14 @@
 # Juan Prieto
 
-> Juan Prieto (JP) is an AI-driven marketing specialist and Digital Marketing student at the University of Wisconsin Oshkosh (graduating in May 2027). He builds AI agents, automated workflows and AI-optimized search (GEO/AEO) for measurable growth, and manages social, email and web marketing for four UW Oshkosh programs.
+> I’m Juan Prieto (JP), an AI-driven marketing specialist and Digital Marketing student at the University of Wisconsin Oshkosh (graduating in May 2027). I build AI agents, automated workflows, and AI-optimized search (GEO/AEO) for measurable growth, and I manage social, email, and web marketing for four UW Oshkosh programs.
 
 ## Main pages
-- [Home](https://juanprieto.us/): Overview and scroll-through of the whole portfolio
-- [Experience](https://juanprieto.us/experience.html): Career timeline: Air Rhoades LLC, Titan Connect Agency, First-Generation Student College Organization, earlier roles
-- [Projects](https://juanprieto.us/projects.html): 11 projects with case studies
-- [Client Work](https://juanprieto.us/client-work.html): Clients and campaign graphics
-- [About](https://juanprieto.us/about.html): Biography, quick answers, certifications
-- [Contact](https://juanprieto.us/contact.html): Email and LinkedIn
+- [Home](https://juanprieto.us/): Overview and a scroll-through of my whole portfolio
+- [Experience](https://juanprieto.us/experience.html): My career timeline: Air Rhoades LLC, Titan Connect Agency, First-Generation Student College Organization, earlier roles
+- [Projects](https://juanprieto.us/projects.html): My 11 projects, with case studies
+- [Client Work](https://juanprieto.us/client-work.html): My clients and campaign graphics
+- [About](https://juanprieto.us/about.html): My biography, quick answers, and certifications
+- [Contact](https://juanprieto.us/contact.html): How to email me or find me on LinkedIn
 
 ## Case studies
 - [Titan Connect Account Handoff](https://juanprieto.us/project-account-handoff.html): Case study
