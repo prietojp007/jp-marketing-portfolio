@@ -147,3 +147,4 @@ a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pink);outline-o
 .vid video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-bottom:5px solid var(--ink)}
 .vid .vcap{font:600 15px/1.55 Inter;color:#2b3350;padding:16px 20px}
 .vid video p{color:#fff;padding:20px}
+.pimg img[src*="titans-day-of-giving-photo"]{object-position:50% 22%}
