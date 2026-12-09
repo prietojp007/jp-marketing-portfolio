@@ -86,7 +86,7 @@ addEventListener('pointerdown',function(e){if(PH||!window.__aboutOn||!tB)return;
 function ready(){if(loaded<2)return;if(getComputedStyle(av).position==='static')av.style.position='relative';
  av.insertBefore(cv,av.firstChild);av.style.background='none';var im0=av.querySelector('img');if(im0&&im0.parentNode===av)im0.style.visibility='hidden';
  render();window.__splashOK=true;
- if(PH){document.querySelectorAll('.stick').forEach(function(e){e.textContent='Watch the outfit change'});
+ if(PH){document.querySelectorAll('.stick').forEach(function(e){e.textContent='Tap to change the outfit'});
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){inView=es[0].isIntersecting;if(inView)wake()},{threshold:.1}).observe(av);wake()}
 window.__splash={wake:wake,poke:function(x,y,x2,y2){ptr.x=ptr.px=x;ptr.y=ptr.py=y;ptr.ready=true;ptr.x=x2;ptr.y=y2;ptr.moved=true;wake()}}}
 ld(SRC_A,function(im){tA=tex(im);loaded++;ready()});ld(SRC_B,function(im){tB=tex(im);loaded++;ready()});

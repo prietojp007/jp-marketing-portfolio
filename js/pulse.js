@@ -5,7 +5,7 @@ if(!window.__M||window.__RM)return;
 function startPulse(){if(window.__splashOK)return;
 var targets=[].slice.call(document.querySelectorAll('.pulse-av,#av'));
 if(!targets.length)return;
-document.querySelectorAll('.stick').forEach(function(e){e.textContent='Watch the outfit change'});
+document.querySelectorAll('.stick').forEach(function(e){e.textContent='Tap to change the outfit'});
 function easeOut(t){return 1-Math.pow(1-t,3)}
 function easeInOut(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
 // spots on the avatar as fractions of the picture (x, y)
